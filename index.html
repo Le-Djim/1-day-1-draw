@@ -622,10 +622,15 @@ function render() {
           await photoRequest("put", number, data);
           photos[number] = data;
           render();
-        } catch(error) {
-          alert("Impossible d'enregistrer cette photo. Vérifie le stockage de Safari.");
-        }
-
+          } catch(error) {
+            console.error("Erreur photo :", error);
+          
+            alert(
+              "Erreur photo : " +
+              (error.message || error.name || "Erreur inconnue") +
+              "\n\nType : " + (error.name || "inconnu")
+            );
+          }
         file.value = "";
       });
 
